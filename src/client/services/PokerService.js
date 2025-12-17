@@ -16,12 +16,12 @@ export class PokerService {
       });
 
       const data = await response.json();
-      
+
       if (!response.ok) {
         throw new Error(data.error?.message || 'Failed to create session');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error creating session:', error);
       throw error;
@@ -44,7 +44,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to join session');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error joining session:', error);
       throw error;
@@ -67,7 +67,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to get session data');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error getting session data:', error);
       throw error;
@@ -92,7 +92,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to submit vote');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error submitting vote:', error);
       throw error;
@@ -117,7 +117,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to reveal votes');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error revealing votes:', error);
       throw error;
@@ -142,7 +142,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to set estimate');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error setting estimate:', error);
       throw error;
@@ -167,7 +167,7 @@ export class PokerService {
         throw new Error(data.error?.message || 'Failed to set current story');
       }
 
-      return data;
+      return data.result || data;
     } catch (error) {
       console.error('Error setting current story:', error);
       throw error;
