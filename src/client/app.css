@@ -1,0 +1,956 @@
+:root {
+  --poker-bg-primary: #0a0f1a;
+  --poker-bg-secondary: #1a2332;
+  --poker-accent: #00d4d4;
+  --poker-text: #ffffff;
+  --poker-text-muted: rgba(255, 255, 255, 0.6);
+  --poker-border: rgba(255, 255, 255, 0.1);
+  --poker-glass: rgba(255, 255, 255, 0.05);
+  --poker-error: #ff4757;
+  --poker-success: #2ed573;
+  --poker-warning: #ffa502;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--poker-bg-primary);
+  color: var(--poker-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.poker-app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--poker-bg-primary) 0%, #0f1419 50%, var(--poker-bg-secondary) 100%);
+  position: relative;
+}
+
+.poker-app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 212, 212, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 212, 212, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.poker-panel {
+  background: var(--poker-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--poker-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.poker-button {
+  background: linear-gradient(135deg, var(--poker-accent) 0%, #00b8b8 100%);
+  color: var(--poker-bg-primary);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}
+
+.poker-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 212, 0.4);
+}
+
+.poker-button:disabled {
+  background: var(--poker-bg-secondary);
+  color: var(--poker-text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.poker-button.secondary {
+  background: transparent;
+  color: var(--poker-accent);
+  border: 1px solid var(--poker-accent);
+}
+
+.poker-button.secondary:hover {
+  background: var(--poker-accent);
+  color: var(--poker-bg-primary);
+}
+
+.poker-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--poker-text);
+  font-size: 16px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.poker-input:focus {
+  outline: none;
+  border-color: var(--poker-accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 212, 0.1);
+}
+
+.poker-textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--poker-text);
+  font-size: 14px;
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.poker-textarea:focus {
+  outline: none;
+  border-color: var(--poker-accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 212, 0.1);
+}
+
+.poker-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--poker-text);
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.poker-select:focus {
+  outline: none;
+  border-color: var(--poker-accent);
+}
+
+.poker-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--poker-border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  min-width: 60px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.poker-card:hover {
+  border-color: var(--poker-accent);
+  transform: translateY(-2px);
+}
+
+.poker-card.selected {
+  border-color: var(--poker-accent);
+  background: rgba(0, 212, 212, 0.1);
+  box-shadow: 0 0 20px rgba(0, 212, 212, 0.3);
+}
+
+.poker-card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.poker-card.disabled:hover {
+  transform: none;
+  border-color: var(--poker-border);
+}
+
+.error-message {
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid var(--poker-error);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--poker-error);
+  margin: 16px 0;
+}
+
+.success-message {
+  background: rgba(46, 213, 115, 0.1);
+  border: 1px solid var(--poker-success);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--poker-success);
+  margin: 16px 0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--poker-border);
+  border-top: 3px solid var(--poker-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== SESSION HEADER ===== */
+.session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px;
+  padding: 16px 24px;
+  background: var(--poker-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--poker-border);
+  border-radius: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-button {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.session-title {
+  font-size: 24px;
+  color: var(--poker-text);
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.join-code-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 212, 212, 0.1);
+  border: 1px solid var(--poker-accent);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.join-code-display:hover {
+  background: rgba(0, 212, 212, 0.15);
+}
+
+.join-code-label {
+  font-size: 12px;
+  color: var(--poker-text-muted);
+}
+
+.join-code {
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--poker-accent);
+}
+
+.copy-message {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--poker-success);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.participant-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--poker-text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  padding: 8px;
+  min-width: auto;
+  font-size: 16px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--poker-accent);
+  color: var(--poker-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ===== VOTING CARDS ===== */
+.voting-cards-container {
+  text-align: center;
+}
+
+.voting-cards-container h3 {
+  margin-bottom: 16px;
+  color: var(--poker-text);
+}
+
+.voting-cards {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.vote-status {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.vote-status:not(.muted) {
+  background: rgba(46, 213, 115, 0.1);
+  color: var(--poker-success);
+  border: 1px solid var(--poker-success);
+}
+
+.vote-status.muted {
+  color: var(--poker-text-muted);
+}
+
+/* ===== CURRENT STORY ===== */
+.current-story {
+  width: 100%;
+  max-width: 700px;
+}
+
+.no-story {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--poker-text-muted);
+}
+
+.no-story h2 {
+  color: var(--poker-text);
+  margin-bottom: 8px;
+}
+
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.story-info {
+  flex: 1;
+}
+
+.story-number {
+  display: inline-block;
+  background: var(--poker-accent);
+  color: var(--poker-bg-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.story-title {
+  font-size: 24px;
+  color: var(--poker-text);
+  margin: 0;
+}
+
+.story-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.story-section {
+  margin-bottom: 20px;
+}
+
+.story-section h4 {
+  color: var(--poker-accent);
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.story-section p {
+  color: var(--poker-text);
+  line-height: 1.6;
+}
+
+.acceptance-criteria p {
+  margin-bottom: 4px;
+}
+
+.vote-results {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--poker-border);
+}
+
+.vote-progress {
+  margin-bottom: 16px;
+  color: var(--poker-text-muted);
+}
+
+.results-panel {
+  background: rgba(0, 212, 212, 0.05);
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.vote-distribution {
+  margin: 16px 0;
+}
+
+.vote-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.estimate-label {
+  min-width: 40px;
+  font-weight: bold;
+  color: var(--poker-text);
+}
+
+.bar-container {
+  flex: 1;
+  position: relative;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--poker-accent), #00b8b8);
+  transition: width 0.3s ease;
+}
+
+.count {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--poker-text);
+}
+
+.consensus {
+  text-align: center;
+  margin: 16px 0;
+  color: var(--poker-accent);
+}
+
+.copy-results {
+  width: 100%;
+}
+
+/* ===== DEALER CONTROLS ===== */
+.dealer-controls h3 {
+  margin-bottom: 20px;
+  color: var(--poker-text);
+}
+
+.control-section {
+  margin-bottom: 24px;
+}
+
+.control-section h4 {
+  color: var(--poker-accent);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.time-limit-control {
+  margin-bottom: 16px;
+}
+
+.time-limit-control label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--poker-text);
+  font-size: 14px;
+}
+
+.estimate-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.complete-button {
+  background: linear-gradient(135deg, var(--poker-success) 0%, #27ae60 100%);
+}
+
+.complete-button:hover {
+  box-shadow: 0 8px 25px rgba(46, 213, 115, 0.4);
+}
+
+/* ===== STORY QUEUE ===== */
+.story-queue {
+  margin: 0;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.queue-header h3 {
+  color: var(--poker-text);
+}
+
+.add-story-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.stories-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.empty-queue {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--poker-text-muted);
+}
+
+.story-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.story-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--poker-accent);
+}
+
+.story-item.current {
+  border-color: var(--poker-accent);
+  background: rgba(0, 212, 212, 0.1);
+}
+
+.story-item.completed {
+  opacity: 0.7;
+}
+
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.story-number {
+  background: var(--poker-accent);
+  color: var(--poker-bg-primary);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.final-estimate {
+  background: var(--poker-success);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.story-title {
+  font-size: 14px;
+  color: var(--poker-text);
+  margin-bottom: 8px;
+}
+
+.story-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.current-indicator {
+  color: var(--poker-accent);
+  font-weight: bold;
+}
+
+.completed-indicator {
+  color: var(--poker-success);
+}
+
+.voting-indicator {
+  color: var(--poker-warning);
+}
+
+.story-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--poker-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--poker-text);
+}
+
+/* ===== STORY EDITOR ===== */
+.story-editor {
+  margin: 0;
+}
+
+.story-editor h3 {
+  margin-bottom: 20px;
+  color: var(--poker-text);
+}
+
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--poker-text);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.label-with-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-button {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.editor-actions button {
+  flex: 1;
+}
+
+/* ===== IMPORT MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--poker-bg-secondary);
+  border: 1px solid var(--poker-border);
+  border-radius: 12px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.import-modal {
+  max-width: 900px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--poker-border);
+}
+
+.modal-header h2 {
+  color: var(--poker-text);
+  margin: 0;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--poker-text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  color: var(--poker-text);
+}
+
+.modal-body {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-section {
+  margin-bottom: 20px;
+}
+
+.stories-table {
+  border: 1px solid var(--poker-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 60px 120px 1fr 120px 100px;
+  gap: 12px;
+  background: var(--poker-bg-primary);
+  padding: 12px;
+  font-weight: bold;
+  color: var(--poker-text);
+  border-bottom: 1px solid var(--poker-border);
+}
+
+.table-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 60px 120px 1fr 120px 100px;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--poker-border);
+  align-items: center;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.story-number {
+  font-weight: bold;
+  color: var(--poker-accent);
+}
+
+.story-description {
+  color: var(--poker-text);
+}
+
+.story-sprint, .story-state {
+  color: var(--poker-text-muted);
+  font-size: 14px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: var(--poker-text-muted);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-top: 1px solid var(--poker-border);
+}
+
+.selected-count {
+  color: var(--poker-text-muted);
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .poker-panel {
+    margin: 8px;
+    padding: 16px;
+  }
+  
+  .poker-button {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .session-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .header-left, .header-center, .header-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .voting-cards {
+    gap: 8px;
+  }
+
+  .poker-card {
+    min-width: 50px;
+    padding: 12px 8px;
+    font-size: 16px;
+  }
+
+  .action-buttons {
+    gap: 6px;
+  }
+
+  .table-header, .table-row {
+    grid-template-columns: 50px 100px 1fr 80px;
+    font-size: 12px;
+  }
+
+  .story-sprint {
+    display: none;
+  }
+
+  .modal-content {
+    margin: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .voting-cards {
+    gap: 6px;
+  }
+
+  .poker-card {
+    min-width: 45px;
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+
+  .story-title {
+    font-size: 20px;
+  }
+
+  .table-header, .table-row {
+    grid-template-columns: 40px 80px 1fr;
+    gap: 8px;
+  }
+
+  .story-state {
+    display: none;
+  }
+}
